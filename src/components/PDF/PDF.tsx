@@ -294,18 +294,20 @@ const PDF: React.FC<ResumePageProps> = (props) => {
                     &nbsp;at {professionalExperience.attributes.organization}
                   </Text>
                 </View>
-                <View style={styles.itemSubheadingRow}>
-                  <Image
-                    src={`${iconPath}/calendar.png`}
-                    style={styles.itemSubheadingIcon}
-                  />
-                  <Text style={styles.itemSubheading}>
-                    {professionalExperience.attributes.startDate}—
-                    {professionalExperience.attributes.endDate
-                      ? professionalExperience.attributes.endDate
-                      : 'Current'}
-                  </Text>
-                </View>
+                {professionalExperience.attributes.startDate && (
+                  <View style={styles.itemSubheadingRow}>
+                    <Image
+                      src={`${iconPath}/calendar.png`}
+                      style={styles.itemSubheadingIcon}
+                    />
+                    <Text style={styles.itemSubheading}>
+                      {professionalExperience.attributes.startDate}—
+                      {professionalExperience.attributes.endDate
+                        ? professionalExperience.attributes.endDate
+                        : 'Current'}
+                    </Text>
+                  </View>
+                )}
                 <Html {...htmlProps}>{professionalExperience.html}</Html>
               </View>
             ))}

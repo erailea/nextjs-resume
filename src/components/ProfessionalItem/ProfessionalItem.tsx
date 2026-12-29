@@ -26,14 +26,16 @@ const ProfessionalItem: React.FC<CMSProfessionalExperience> = (props) => {
           </div>
         ))}
       </Heading>
-      <div>
-        <FontAwesomeIcon
-          className={atoms({ marginRight: 2 })}
-          icon={faCalendar}
-        />
-        {props.attributes.startDate}–
-        {!props.attributes.endDate ? 'Current' : props.attributes.endDate}
-      </div>
+      {props.attributes.startDate && (
+        <div>
+          <FontAwesomeIcon
+            className={atoms({ marginRight: 2 })}
+            icon={faCalendar}
+          />
+          {props.attributes.startDate}–
+          {!props.attributes.endDate ? 'Current' : props.attributes.endDate}
+        </div>
+      )}
       <div
         className={atoms({ marginTop: 4 })}
         dangerouslySetInnerHTML={{ __html: props.html }}

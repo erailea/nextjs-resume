@@ -7,7 +7,7 @@ import invariant from 'tiny-invariant';
 export interface ProfessionalExperienceMarkdownAttributes {
   organization: string;
   endDate?: string;
-  startDate: string;
+  startDate?: string;
   title: string;
 }
 
@@ -40,10 +40,6 @@ export const getProfessionalExperiences = async (): Promise<
       invariant(
         attributes?.organization,
         `${filename} missing "organization" attribute.`,
-      );
-      invariant(
-        attributes?.startDate,
-        `${filename} missing "startDate" attribute.`,
       );
       invariant(attributes?.title, `${filename} missing "title" attribute.`);
 

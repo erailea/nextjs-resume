@@ -1,5 +1,5 @@
 ---
-endDate: Current
+endDate: '2024'
 organization: Brew Interactive
 startDate: October 2020
 title: Senior Software Developer
